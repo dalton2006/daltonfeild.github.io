@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compass Strategy — Dalton Feild</title>
+  <meta name="description" content="Compass Strategy offers focused, honest business analysis — equity research, country risk, competitive strategy. Book a call with Dalton Feild." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Calendly widget CSS -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:       #F4EFE4;
+      --color-surface:  #EAE2D0;
+      --color-border:   #D5C9B4;
+      --color-text:     #1E2531;
+      --color-muted:    #5C574C;
+      --color-accent:   #1B4F8A;
+      --color-accent-h: #143D6C;
+      --radius:         8px;
+      --max-w:          780px;
+      --nav-h:          64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── Nav ──────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(244,239,228,0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    /* ── Nav mobile menu toggle ───────────────────── */
+    .nav-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--color-text);
+    }
+
+    /* ── Layout helpers ───────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; }
+    h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+    h3 { font-size: 1.1rem; font-weight: 600; }
+
+    p { color: var(--color-muted); margin-bottom: 16px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Buttons ──────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-h);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-accent);
+    }
+
+    .btn-outline:hover {
+      background: rgba(27, 79, 138, 0.08);
+      text-decoration: none;
+    }
+
+    /* ── Divider ──────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      padding: 100px 0 80px;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(27, 79, 138, 0.1);
+      border: 1px solid rgba(27, 79, 138, 0.2);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      width: fit-content;
+      align-self: flex-end;
+    }
+
+    .hero-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--color-muted);
+      max-width: 560px;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* ── ABOUT ────────────────────────────────────── */
+    #about {
+      background: var(--color-bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--radius);
+      border: 1px solid var(--color-border);
+      display: block;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      background: rgba(27, 79, 138, 0.07);
+      border: 1px solid rgba(27, 79, 138, 0.18);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+
+    /* ── WORK CARDS ───────────────────────────────── */
+    #work {
+      background: var(--color-bg);
+    }
+
+    #work .work-intro {
+      max-width: 580px;
+      margin-bottom: 40px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: #FDFAF3;
+    }
+
+    .work-card-header {
+      background: #181c2a;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 200px;
+      justify-content: flex-end;
+    }
+
+    .work-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      background: rgba(204, 163, 89, 0.18);
+      border: 1px solid rgba(204, 163, 89, 0.4);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cca359;
+      width: fit-content;
+    }
+
+    .work-card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .work-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .work-card-body > p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--color-muted);
+      margin: 0;
+      flex: 1;
+    }
+
+    .work-callout {
+      border-left: 3px solid #cca359;
+      padding-left: 14px;
+    }
+
+    .work-callout-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cca359;
+      margin-bottom: 6px;
+    }
+
+    .work-callout p {
+      font-size: 0.875rem;
+      color: var(--color-text);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .work-card-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .work-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SCHEDULE ─────────────────────────────────── */
+    #schedule .intro {
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .calendly-wrapper {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 700px;
+    }
+
+    /* ── CONTACT ──────────────────────────────────── */
+    #contact {
+      background: var(--color-surface);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 16px; }
+
+    .contact-meta {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .contact-meta-item svg {
+      flex-shrink: 0;
+      color: var(--color-accent);
+    }
+
+    /* Form */
+    .form-card {
+      background: #FDFAF3;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: #F9F5EC;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--color-accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      padding: 13px;
+      font-size: 0.95rem;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* Success message */
+    #form-success {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+    }
+
+    #form-success .checkmark {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    #form-success h3 { margin-bottom: 8px; }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 680px) {
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .nav-links { display: none; }
+
+      #hero { padding: 64px 0 48px; }
+
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────── -->
+  <nav>
+    <span class="nav-logo">Compass Strategy</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Now taking new clients
+        </div>
+
+        <h1 class="hero-headline">Clear answers to<br/>real business questions.</h1>
+
+        <p class="hero-sub">
+          Compass Strategy delivers focused, honest analysis — no big-firm overhead,
+          no filler. Just the insight you need to move forward, on time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#schedule" class="btn btn-primary">
+            <!-- calendar icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Schedule a Meeting
+          </a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── ABOUT ─────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo-wrap">
+          <img
+            src="dalton.jpg"
+            alt="Dalton Feild"
+            class="about-photo"
+          />
+        </div>
+        <div>
+          <p class="section-label">About</p>
+          <h2>Who is behind this</h2>
+          <p style="font-size:1rem; font-weight:600; color:var(--color-text); margin-bottom:4px; margin-top:16px;">Dalton Feild</p>
+          <p style="font-size:0.85rem; margin-bottom:20px;">Fairfield University, Dolan School of Business — Economics &amp; Business Analytics</p>
+          <p>
+            Over the past year I've built real analytical skills, writing equity research
+            on Comcast and Nvidia, conducting country risk analyses for international
+            market entry, and studying how businesses compete and grow.
+          </p>
+          <p>
+            Compass Strategy is how I put that work to use for people who need clear
+            answers to real business questions. I don't charge big-firm prices. What
+            I offer is focused, honest analysis — delivered on time — and a genuine
+            interest in helping your business move forward.
+          </p>
+          <p>
+            If you've got a question you've been sitting on, let's talk.
+          </p>
+
+          <div class="skill-tags">
+            <span class="tag">Equity Research</span>
+            <span class="tag">Country Risk</span>
+            <span class="tag">Competitive Strategy</span>
+            <span class="tag">Market Entry</span>
+            <span class="tag">Business Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── SELECTED WORK ─────────────────────────────── -->
+  <section id="work">
+    <div class="container">
+      <p class="section-label">Selected Work</p>
+      <div class="work-intro">
+        <h2>The thinking behind the practice</h2>
+        <p>A sample of academic projects that shaped the analytical approach behind Compass Strategy.</p>
+      </div>
+
+      <div class="work-grid">
+
+        <!-- Card 1: Nvidia -->
+        <div class="work-card">
+          <div class="work-card-header">
+            <span class="work-tag">Equity Analysis</span>
+            <h3>Should a portfolio trim, hold, or add to its Nvidia position?</h3>
+          </div>
+          <div class="work-card-body">
+            <p>Co-authored a three-person white paper assessing Nvidia's investment case. Led the current-environment analysis and half the SWOT, synthesizing competitive, regulatory, and valuation risk into a best, moderate, and worst-case scenario framework.</p>
+            <div class="work-callout">
+              <p class="work-callout-label">Recommendation</p>
+              <p>Trim while maintaining a core position — balance upside potential against elevated valuation risk.</p>
+            </div>
+          </div>
+          <div class="work-card-footer">Introduction to Finance &middot; Fairfield University</div>
+        </div>
+
+        <!-- Card 2: Vietnam -->
+        <div class="work-card">
+          <div class="work-card-header">
+            <span class="work-tag">Market Entry</span>
+            <h3>Is Vietnam a viable FDI destination for multinationals?</h3>
+          </div>
+          <div class="work-card-body">
+            <p>Co-authored a country risk report evaluating Vietnam as a foreign direct investment destination. Wrote the economic complexity, financial development, and executive summary sections — analyzing GDP trends, FDI flows, credit-to-GDP ratios, and trade-partner risk.</p>
+            <div class="work-callout">
+              <p class="work-callout-label">Key Finding</p>
+              <p>Strong FDI attractiveness, with structural financial development risks that warrant a phased entry strategy.</p>
+            </div>
+          </div>
+          <div class="work-card-footer">International Business &middot; Fairfield University</div>
+        </div>
+
+        <!-- Card 3: Comcast -->
+        <div class="work-card">
+          <div class="work-card-header">
+            <span class="work-tag">Equity Research</span>
+            <h3>How does Comcast's business hold up against the market?</h3>
+          </div>
+          <div class="work-card-body">
+            <p>Independently built and presented a 24-slide equity research deck covering Comcast's revenue segments, M&amp;A history, and stock performance relative to the NASDAQ and S&amp;P 500 — synthesizing a full picture of the company's strategic position.</p>
+            <div class="work-callout">
+              <p class="work-callout-label">Deliverable</p>
+              <p>Full equity research profile with segment analysis, competitive context, and investment thesis — presented independently.</p>
+            </div>
+          </div>
+          <div class="work-card-footer">Global Financial Markets &amp; Investments &middot; The Haverford School</div>
+        </div>
+
+      </div>
+
+      <p class="work-note">These are academic projects completed at Fairfield University and The Haverford School. Real client work is anonymized and available on request.</p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── SCHEDULE ──────────────────────────────────── -->
+  <section id="schedule">
+    <div class="container">
+      <p class="section-label">Book Time</p>
+      <div class="intro">
+        <h2>Schedule a Meeting</h2>
+        <p>
+          Pick a time that works for you. All consultations are held over video call.
+          First conversations are free — no commitment, no pitch.
+        </p>
+      </div>
+
+      <!--
+        ══════════════════════════════════════════════════════════════
+        CALENDLY SETUP
+        1. Create a free account at https://calendly.com
+        2. Copy your personal Calendly link (looks like:
+           https://calendly.com/YOUR-USERNAME/30min)
+        3. Replace the data-url value below with your link
+        ══════════════════════════════════════════════════════════════
+      -->
+      <div class="calendly-wrapper">
+        <div
+          class="calendly-inline-widget"
+          data-url="https://calendly.com/daltonfeild"
+          style="min-width:320px;height:700px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── CONTACT ───────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-label">Contact</p>
+          <h2>Let's talk</h2>
+          <p>
+            Have a question you've been sitting on? Fill out the form and Dalton
+            will get back to you within one business day.
+          </p>
+
+          <div class="contact-meta">
+            <div class="contact-meta-item">
+              <!-- mail icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1
+                  0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <a href="mailto:daltonfeild@gmail.com">daltonfeild@gmail.com</a>
+            </div>
+            <div class="contact-meta-item">
+              <!-- location icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Available worldwide, remotely
+            </div>
+          </div>
+        </div>
+
+        <!--
+          ══════════════════════════════════════════════════════════════
+          FORMSPREE SETUP
+          1. Create a free account at https://formspree.io
+          2. Create a new form — Formspree gives you an endpoint like:
+             https://formspree.io/f/XXXXXXXX
+          3. Replace YOUR_FORMSPREE_ID below with that 8-character code
+          ══════════════════════════════════════════════════════════════
+        -->
+        <div class="form-card">
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+            method="POST">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Describe the question or problem you're working through..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+            <p class="form-note">No spam, ever. I read every message.</p>
+          </form>
+
+          <!-- Success state (shown after submission) -->
+          <div id="form-success">
+            <div class="checkmark">✅</div>
+            <h3>Message sent!</h3>
+            <p>Thanks for reaching out. I'll be back in touch within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p>&copy; <span id="year"></span> Compass Strategy. All rights reserved.</p>
+        <ul class="footer-links">
+          <li><a href="https://linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Calendly JS ───────────────────────────────── -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+  <!-- ── Form handling ─────────────────────────────── -->
+  <script>
+    // Auto year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intercept form submit for Formspree AJAX (prevents full page reload)
+    const form = document.getElementById('contact-form');
+    const successBox = document.getElementById('form-success');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const data = new FormData(form);
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          successBox.style.display = 'block';
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+          alert('Something went wrong. Please try again or email me directly.');
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        alert('Network error. Please check your connection and try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
